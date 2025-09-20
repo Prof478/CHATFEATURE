@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Features - PM Internship AI Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF6B35',
+                        secondary: '#1a1a1a',
+                        accent: '#F0F2F6',
+                        charcoal: '#4a4e69',
+                        charcoalGray: '#36454F'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        .streamlit-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        .dark {
+            background: #1a1a1a !important;
+            color: #ffffff;
+        }
+        .dark body {
+            background: #1a1a1a !important;
+        }
+        .dark .bg-white {
+            background-color: #2d2d44 !important;
+        }
+        .dark .bg-gray-50 {
+            background-color: #4a4e69 !important;
+        }
+        .dark .text-gray-600 {
+            color: #cccccc !important;
+        }
+        .dark .text-gray-700 {
+            color: #ffffff !important;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FF6B35;
+            border-radius: 20px;
+        }
+        .dynamic-island {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.1);
+        }
+        .nav-link {
+            position: relative;
+            color: #6b7280;
+            font-weight: 500;
+            font-size: 0.875rem;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #ff6b35;
+            background: rgba(255, 107, 53, 0.1);
+            transform: translateY(-1px);
+        }
+        .nav-control {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 9999px;
+            padding: 0.5rem;
+            font-size: 0.75rem;
+            color: #6b7280;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        .dark .nav-link {
+            color: #d1d5db;
+        }
+        .dark .nav-control {
+            background: rgba(0, 0, 0, 0.2);
+            border-color: rgba(255, 255, 255, 0.1);
+            color: #d1d5db;
+        }
+        section {
+            scroll-margin-top: 120px;
+        }
+        .screenshot-container {
+            border: 2px solid #FF6B35;
+            border-radius: 12px;
+            padding: 2rem;
+            background: linear-gradient(135deg, #ffffff 0%, #fff5f0 50%, #ffede0 100%);
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .dark .screenshot-container {
+            background: #2d2d44;
+        }
+        .upload-area {
+            border: 2px dashed #FF6B35;
+            border-radius: 8px;
+            padding: 3rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        .upload-area:hover {
+            background: rgba(255, 107, 53, 0.05);
+        }
+        .screenshot-img {
+            max-width: 100%;
+            max-height: 350px;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body style="background: linear-gradient(135deg, #ffffff 0%, #fff5f0 50%, #ffede0 100%);" class="dark:bg-secondary text-gray-900 dark:text-white min-h-screen">
+    <!-- Hero Section -->
+    <section class="relative text-gray-800 overflow-hidden pt-16 pb-16">
+        <div class="streamlit-container relative z-10">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center bg-primary/10 border border-primary/20 rounded-full px-4 py-2 mb-6">
+                    <i class="fas fa-robot text-primary mr-2"></i>
+                    <span class="text-sm font-medium text-primary">AI Chatbot</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-6xl font-bold leading-tight mb-6">
+                    <span class="text-gray-800">Chatbot Features</span><br>
+                    <span class="text-primary">How It Works</span>
+                </h1>
+                
+                <p class="text-lg text-gray-600 mb-8 leading-relaxed max-w-3xl mx-auto">
+                    Our AI chatbot has three main features: Smart Prompt Entering, Interactive Chat History, and Persistent Chat Access. 
+                    Discover how each feature enhances your internship journey.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prompt Entering Section -->
+    <section id="prompt" class="py-16 bg-white dark:bg-gray-800 border-t border-orange-500">
+        <div class="streamlit-container">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="screenshot-container">
+                    <img src="img1.PNG" alt="Prompt Entering Interface" class="screenshot-img">
+                </div>
+                
+                <div>
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-edit text-primary text-xl"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold mb-6">1. Prompt Entering</h2>
+                    <div class="space-y-4">
+                        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                            Enter your questions and queries through our intelligent prompt system. The chatbot understands 
+                            natural language and provides contextual responses about internship opportunities, eligibility, and guidance.
+                        </p>
+                        <div class="bg-primary/10 border-l-4 border-primary p-4 rounded-r-lg">
+                            <h4 class="font-semibold text-primary mb-2">Key Features:</h4>
+                            <ul class="text-sm space-y-1">
+                                <li>• Natural language processing</li>
+                                <li>• Voice input support</li>
+                                <li>• Multi-language support (English/Hindi)</li>
+                                <li>• Smart auto-suggestions</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat History Viewing Section -->
+    <section id="history" class="py-16 bg-gray-50 dark:bg-gray-900">
+        <div class="streamlit-container">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-eye text-primary text-xl"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold mb-6">2. Click to See Chat History</h2>
+                    <div class="space-y-4">
+                        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                            Easily access your previous conversations with a simple click. Review past interactions, 
+                            find important information, and continue where you left off in your internship journey.
+                        </p>
+                        <div class="bg-primary/10 border-l-4 border-primary p-4 rounded-r-lg">
+                            <h4 class="font-semibold text-primary mb-2">Key Features:</h4>
+                            <ul class="text-sm space-y-1">
+                                <li>• One-click history access</li>
+                                <li>• Chronological conversation view</li>
+                                <li>• Search within chat history</li>
+                                <li>• Quick navigation between sessions</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="screenshot-container">
+                    <img src="img3.PNG" alt="Chat History View Interface" class="screenshot-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat History Access Section -->
+    <section id="access" class="py-16 bg-white dark:bg-gray-800 border-t border-orange-500">
+        <div class="streamlit-container">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="screenshot-container">
+                    <img src="img2.PNG" alt="Chat History Access Interface" class="screenshot-img">
+                </div>
+                
+                <div>
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-cloud text-primary text-xl"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold mb-6">3. Chat History Access</h2>
+                    <div class="space-y-4">
+                        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                            Your chat history is securely stored and accessible anytime you need it. Whether you're on 
+                            mobile or desktop, your conversations are synchronized and available whenever you return.
+                        </p>
+                        <div class="bg-primary/10 border-l-4 border-primary p-4 rounded-r-lg">
+                            <h4 class="font-semibold text-primary mb-2">Key Features:</h4>
+                            <ul class="text-sm space-y-1">
+                                <li>• Persistent local storage</li>
+                                <li>• Cross-device synchronization</li>
+                                <li>• Secure data encryption</li>
+                                <li>• Unlimited chat retention</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="streamlit-container">
+            <div class="text-center space-y-4">
+                <a href="https://chatbot-sih-theta.vercel.app/" class="inline-flex items-center bg-primary text-white px-6 py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors">
+                    <i class="fas fa-robot mr-2"></i>Try Our Chatbot
+                </a>
+                <p class="text-sm text-gray-400">© 2024 PM-INTERNSHIP, All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const darkModeToggle = document.getElementById('darkModeToggle');
+            const languageToggle = document.getElementById('languageToggle');
+            
+            if (darkModeToggle) {
+                darkModeToggle.addEventListener('click', () => {
+                    document.documentElement.classList.toggle('dark');
+                    localStorage.setItem('darkMode', document.documentElement.classList.contains('dark'));
+                });
+            }
+            
+            if (languageToggle) {
+                languageToggle.addEventListener('change', (e) => {
+                    localStorage.setItem('language', e.target.value);
+                });
+            }
+            
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) target.scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+            
+            if (localStorage.getItem('darkMode') === 'true') {
+                document.documentElement.classList.add('dark');
+            }
+        });
+    </script>
+</body>
+</html>
